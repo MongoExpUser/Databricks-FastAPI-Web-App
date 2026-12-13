@@ -1,19 +1,6 @@
-# Configures how the App runs Uvicorn for FastAPI
+# Configures how the App is stsrted with uvicorn for the FastAPI framework
 
-# command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "${DATABRICKS_APP_PORT}"]
-
-# or
-#command:
-#  - "uvicorn"
-#  - "main:app"
-#  - "--host"
-#  - "0.0.0.0"
-#  - "--port"
-#  - "${DATABRICKS_APP_PORT}"
-
-# or
 command: ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${DATABRICKS_APP_PORT:-8000}"]
-
 
 health_check:
   path: "/health"
