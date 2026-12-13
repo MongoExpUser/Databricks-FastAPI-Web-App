@@ -3,7 +3,7 @@ from fastapi import FastAPI, HTTPException
 from databricks.sdk import WorkspaceClient
 from fastapi.responses import HTMLResponse, JSONResponse
 
-app = FastAPI(title="Databricks FastAPI App")
+app = FastAPI(title="FastAPI App on Databricks")
 
 # Automatically authenticates using the Databricks App's Service Principal
 w = WorkspaceClient()
