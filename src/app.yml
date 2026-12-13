@@ -17,4 +17,4 @@ command: ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${DATABRICKS_APP_P
 
 health_check:
   path: "/health"
-  timeout_seconds: 120
+  timeout_seconds: 60
