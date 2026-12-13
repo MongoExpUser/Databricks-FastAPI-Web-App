@@ -39,7 +39,6 @@ jobs:
       # DATABRICKS_AUTH_TYPE: github-oidc
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }} # For Free Edition Authentication
       DATABRICKS_AUTH_TYPE: pat                         # For Free Edition Authentication (Personal Authn Token - PAT)
-      DATABRICKS_APP_PORT: ${{ secrets.DATABRICKS_APP_PORT }}
       
     steps:
       - name: Checkout repository
