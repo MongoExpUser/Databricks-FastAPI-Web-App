@@ -39,11 +39,3 @@ def list_warehouses():
         }
         for wh in w.warehouses.list()
     ]
-
-
-
-replace main:app with app:app
-  
-replace /health with /api/health
-
-replace /api/clusters with /api/warehouses
