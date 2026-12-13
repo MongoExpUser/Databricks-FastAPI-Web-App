@@ -1,2 +1,6 @@
 # Databricks-FastAPI-Web-App
-Deploy a FastAPI Web Application to the Databricks Platform
+FastAPI Web Application onthe Databricks Platform
+
+
+### Architectural Diagram Depicting Deployment Steps.
+![Image description](https://github.com/MongoExpUser/Databricks-FastAPI-Web-App/blob/main/arch-digram.jpeg)
