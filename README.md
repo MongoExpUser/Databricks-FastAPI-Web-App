@@ -1,5 +1,5 @@
 # Databricks-FastAPI-Web-App
-FastAPI Web Application onthe Databricks Platform
+FastAPI Web Application on the Databricks Platform
 
 
 ### Architectural Diagram Depicting Deployment Steps.
