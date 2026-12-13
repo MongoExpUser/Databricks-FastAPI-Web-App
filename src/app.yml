@@ -10,4 +10,4 @@ command:
 
 health_check:
   path: "/api/v1/health"
-  timeout_seconds: 10
+  timeout_seconds: 60
