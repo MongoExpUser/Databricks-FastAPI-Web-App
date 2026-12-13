@@ -33,13 +33,13 @@ async def root():
 
 @app.get("/api/health", response_class=JSONResponse)
 def health_check():
-    """ Get App health status and return them as JSON."""
+    """ Get App health status and return as JSON."""
     return { "status": "healthy" }
 
 
 @app.get("/api/warehouses", response_class=JSONResponse)
 def list_warehouses():
-    """ Fetch warehouses using the Databricks SDK and return them as JSON."""
+    """ Fetch warehouses' details using the Databricks SDK and return them as JSON."""
 
     return [
         {
