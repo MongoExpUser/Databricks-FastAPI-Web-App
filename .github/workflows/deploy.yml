@@ -59,12 +59,12 @@ jobs:
       - name: Verify ${{ inputs.target_env }} App Health
         run: |
           echo "Checking App status in ${{ inputs.target_env }}..."
-          for i in {1..15}; do
+          for i in {1..5}; do
             STATE=$(databricks apps get fastapi-web-app-${{ inputs.target_env }} -o json | jq -r '.compute_status.state // .app_status.state')
             echo "Attempt $i: Current state is $STATE"
             if [ "$STATE" == "RUNNING" ]; then
               echo "The ${{ inputs.target_env }} app is RUNNING!"
               exit 0
             fi
-            sleep 10
+            sleep 3
           done
