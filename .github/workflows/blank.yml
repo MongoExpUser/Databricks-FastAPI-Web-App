@@ -1,0 +1,70 @@
+name: Deploy-FastAPI-Web-App
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: 'Optional Target Environment'
+        type: choice
+        options: ['stag', 'prod', 'none']
+        default: 'stag'
+      release_version:
+        description: 'Version Tag to Deploy'
+        type: string
+        required: true
+        default: 'latest'
+      log_level:
+        description: 'Logging Verbosity'
+        type: choice
+        options:
+          - info
+          - debug
+          - warn
+        default: 'info'
+
+permissions:
+  # id-token: write # Required for GitHub OIDC token generation # Not needed when using a static token (PAT)
+  contents: read    # Required to checkout repository code
+
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.target_env != 'none'
+    environment: ${{ inputs.target_env }}
+    name: Deploy to ${{ inputs.target_env }}
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      # DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }} # Service Principal UUID
+      # DATABRICKS_AUTH_TYPE: github-oidc
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }} # For Free Edition Authentication
+      DATABRICKS_AUTH_TYPE: pat                         # For Free Edition Authentication (Personal Authn Token - PAT)
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate Databricks Asset Bundle
+        run: databricks bundle validate -t ${{ inputs.target_env }}
+
+      - name: Deploy App Bundle to ${{ inputs.target_env }} 
+        run: databricks bundle deploy -t ${{ inputs.target_env }}
+
+      - name: Start/Restart App in ${{ inputs.target_env }}
+        run: databricks bundle run fastapi_web_app -t ${{ inputs.target_env }}
+
+      - name: Verify ${{ inputs.target_env }} App Health
+        run: |
+          echo "Checking App status in ${{ inputs.target_env }}..."
+          for i in {1..5}; do
+            STATE=$(databricks apps get fastapi-web-app-${{ inputs.target_env }} -o json | jq -r '.compute_status.state // .app_status.state')
+            echo "Attempt $i: Current state is $STATE"
+            if [ "$STATE" == "RUNNING" ]; then
+              echo "The ${{ inputs.target_env }} app is RUNNING!"
+              exit 0
+            fi
+            sleep 3
+          done
