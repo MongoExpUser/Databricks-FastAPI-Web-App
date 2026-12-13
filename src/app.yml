@@ -2,13 +2,18 @@
 
 # command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "${DATABRICKS_APP_PORT}"]
 
-command:
-  - "uvicorn"
-  - "main:app"
-  - "--host"
-  - "0.0.0.0"
-  - "--port"
-  - "${DATABRICKS_APP_PORT}"
+# or
+#command:
+#  - "uvicorn"
+#  - "main:app"
+#  - "--host"
+#  - "0.0.0.0"
+#  - "--port"
+#  - "${DATABRICKS_APP_PORT}"
+
+# or
+command: ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${DATABRICKS_APP_PORT:-8000}"]
+
 
 health_check:
   path: "/health"
