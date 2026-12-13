@@ -11,31 +11,39 @@ w = WorkspaceClient()
 
 @app.get("/")
 def read_root():
-    return {
-        "status": "running",
-        "workspace_host": os.getenv("DATABRICKS_HOST", "unknown"),
-    }
+    return """
+        <!DOCTYPE html>
+        <html lang='en'><br><br>
+            <center>
+                <h1> Welcome to FastAPI App on the Databricks Data Intelligence Platform</h1><br><br>
+            /center>
+        </html>"
+    """
 
 
-@app.get("/health")
+@app.get("/api/health")
 def health_check():
     return {"status": "healthy"}
 
 
-@app.get("/api/clusters")
-def list_clusters():
+@app.get("/api/warehouses")
+def list_warehouses():
     """
-      Example endpoint using the Databricks SDK.
+      Fetch warehouses using the Databricks SDK and return them as JSON.
     """
+    return [
+        {
+            "id": wh.id,
+            "name": wh.name,
+            "state": wh.state.value if wh.state else None,
+        }
+        for wh in w.warehouses.list()
+    ]
 
-    try:
-        clusters = [
-            {"cluster_id": c.cluster_id, "cluster_name": c.cluster_name, "state": str(c.state)}
-            for c in w.clusters.list()
-        ]
-        return {"clusters": clusters}
 
-    except(Exception) as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
+replace main:app with app:app
   
+replace /health with /api/health
+
+replace /api/clusters with /api/warehouses
