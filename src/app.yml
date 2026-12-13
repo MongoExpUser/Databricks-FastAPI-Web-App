@@ -9,5 +9,5 @@ command:
   - "${DATABRICKS_APP_PORT}"
 
 health_check:
-  path: "/api/health"
+  path: "/api/v1/health"
   timeout_seconds: 60
