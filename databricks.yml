@@ -1,0 +1,30 @@
+# Bundle Configuration
+
+bundle:
+  name: fastapi-web-app
+
+resources:
+  apps:
+    fastapi_web_app:
+      name: "fastapi-web-app-${bundle.target}"
+      description: "Crew Visa App"
+      source_code_path: ./src # or alternatively, the root (.)
+
+targets:
+  stag:
+    default: true
+    mode: development
+    presets:
+      name_prefix: ""
+    workspace:
+      host: https://dbc-bc97b28d-9bcb.cloud.databricks.com 
+      root_path: /Workspace/Shared/stag/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target} # pseudo stag env is same account
+      # root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-bc97b28d-9bcb.cloud.databricks.com 
+      root_path: /Workspace/Shared/prod/.bundle/${bundle.name}/${bundle.target} #  pseudo prod env is same account
+      # root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+      
