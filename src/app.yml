@@ -1,4 +1,4 @@
-# Configures how the Apps runs Uvicorn for FastAPI
+# Configures how the App runs Uvicorn for FastAPI
 
 command:
   - "uvicorn"
