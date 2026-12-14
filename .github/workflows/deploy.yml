@@ -37,10 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-      # DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }} # For Enterprise Edition Authentication  (Service Principal UUID)
+      # DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }} # For Enterprise Edition Authentication (Service Principal UUID)
       # DATABRICKS_AUTH_TYPE: github-oidc                      # For Enterprise Edition Authentication
-      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}        # For Free Edition Authentication
-      DATABRICKS_AUTH_TYPE: pat                                # For Free Edition Authentication (Personal Authn Token - PAT)
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}        # For Free Edition Authentication (Personal Authen Token - PAT)
+      DATABRICKS_AUTH_TYPE: pat                                # For Free Edition Authentication 
       
     steps:
       - name: Checkout repository
