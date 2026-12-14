@@ -1,4 +1,4 @@
-# A Simple Faat-API Web App with 3 Endpoints
+# A Simple FaatAPI Web App with 3 Endpoints
 
 import os
 from fastapi import FastAPI, HTTPException
