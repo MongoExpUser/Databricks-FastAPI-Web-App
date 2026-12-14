@@ -13,3 +13,11 @@ FastAPI Web Application on the Databricks Platform
 
 ### Architectural Diagram Depicting Deployment Steps and Interaction Between the DDIP Components
 ![Image description](https://github.com/MongoExpUser/Databricks-FastAPI-Web-App/blob/main/arch-diagram.jpg)
+
+
+
+# License
+
+Copyright © 2026. MongoExpUser
+
+Licensed under the MIT license.
