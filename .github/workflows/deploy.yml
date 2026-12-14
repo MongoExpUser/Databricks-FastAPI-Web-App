@@ -1,5 +1,7 @@
 name: Deploy-FastAPI-Web-App
 
+
+# Custom manual workflow with option for stag or prod or none (no) deployment
 on:
   workflow_dispatch:
     inputs:
@@ -35,10 +37,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-      # DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }} # Service Principal UUID
-      # DATABRICKS_AUTH_TYPE: github-oidc
-      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }} # For Free Edition Authentication
-      DATABRICKS_AUTH_TYPE: pat                         # For Free Edition Authentication (Personal Authn Token - PAT)
+      # DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }} # For Enterprise Edition Authentication  (Service Principal UUID)
+      # DATABRICKS_AUTH_TYPE: github-oidc                      # For Enterprise Edition Authentication
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}        # For Free Edition Authentication
+      DATABRICKS_AUTH_TYPE: pat                                # For Free Edition Authentication (Personal Authn Token - PAT)
       
     steps:
       - name: Checkout repository
