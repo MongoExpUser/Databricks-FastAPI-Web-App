@@ -1,3 +1,5 @@
+# A Simple Faat-API Web App with 3 Endpoints
+
 import os
 from fastapi import FastAPI, HTTPException
 from databricks.sdk import WorkspaceClient
