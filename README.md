@@ -8,7 +8,8 @@ FastAPI Web Application on the Databricks Platform
 - The DDIP is also referred to as the Databricks Data + AI Platform.
 - The DDIP allows a one-stop platform for all data, AI, applications and security needs with in a Unified Data Foundation.
 - This avoids the building of disparate systems, thus helping to solidify more robust secured data, AI and applications integration.
-- One can access data lake, warehouse, job, workflow, transaction data (lakebase), AI models, etc. from AI-Driven Applications with in the same computing environment, with built-in redundancy and high availability (HA) for business continuity in case of outages, failures or disasters.
+- It consolidates data engineering, lakehouse storage, catalog governance, and AI into one workbench.
+- One can access data lake, warehouse, job, workflow, transaction data (lakebase), AI models, etc. from AI-driven applications with in the same computing environment, with built-in redundancy and high availability (HA) for business continuity in case of outages, failures or disasters.
 
 
 ### Architectural Diagram Depicting Deployment Steps and Interaction Between the DDIP Components
