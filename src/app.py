@@ -28,10 +28,10 @@ async def root():
             </head>
             <body>
                 <center>
-                    <p> 
-                        <h1> Welcome to FastAPI App On</h1> <br>
-                        <h2> Databricks Data Intelligence Platform (DDIP) </h2> <br>
-                    </p>
+                    <br>
+                    <h1> Welcome to FastAPI App On </h1> 
+                    <br>
+                    <h2> Databricks Data Intelligence Platform (DDIP) </h2>
                 </center>
             </body>
             </html>
@@ -75,7 +75,7 @@ def list_lakebase_projects():
                     "uid": pj.uid,
                     "display_name": pj.status.display_name if pj.status else None,
                     "pg_version": pj.status.pg_version if pj.status else None,
-                    "owner": pj.status.owner if pj.status else None,
+                    # "owner": pj.status.owner if pj.status else None,
                 }
                 for pj in projects
             ]
