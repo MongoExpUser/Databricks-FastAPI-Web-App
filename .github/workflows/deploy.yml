@@ -1,6 +1,5 @@
 name: Deploy-FastAPI-Web-App
 
-
 # Custom manual workflow with option for stag or prod or none (no) deployment
 on:
   workflow_dispatch:
@@ -61,12 +60,32 @@ jobs:
       - name: Verify ${{ inputs.target_env }} App Health
         run: |
           echo "Checking App status in ${{ inputs.target_env }}..."
-          for i in {1..5}; do
-            STATE=$(databricks apps get fastapi-web-app-${{ inputs.target_env }} -o json | jq -r '.compute_status.state // .app_status.state')
-            echo "Attempt $i: Current state is $STATE"
-            if [ "$STATE" == "RUNNING" ]; then
-              echo "The ${{ inputs.target_env }} app is RUNNING!"
+          MAX_RETRIES=12
+          SLEEP_SECONDS=10
+
+          for i in $(seq 1 $MAX_RETRIES); do
+            APP_JSON=$(databricks apps get fastapi-web-app-${{ inputs.target_env }} -o json 2>/dev/null || echo "{}")
+            COMPUTE_STATE=$(echo "$APP_JSON" | jq -r '.compute_status.state // "UNKNOWN"')
+            APP_STATE=$(echo "$APP_JSON" | jq -r '.app_status.state // "UNKNOWN"')
+
+            echo "Attempt $i/$MAX_RETRIES: Compute=$COMPUTE_STATE | App=$APP_STATE"
+
+            if [ "$COMPUTE_STATE" == "ACTIVE" ] && [ "$APP_STATE" == "RUNNING" ]; then
+              echo "✅ The ${{ inputs.target_env }} app is healthy and RUNNING!"
               exit 0
             fi
-            sleep 3
+
+            if [ "$COMPUTE_STATE" == "ERROR" ] || [ "$APP_STATE" == "CRASHED" ] || [ "$APP_STATE" == "FAILED" ]; then
+              echo "❌ App deployment entered a failed state. Exiting early."
+              echo "$APP_JSON" | jq -r '.app_status.message // .compute_status.message // "No error message provided."'
+              exit 1
+            fi
+
+            if [ $i -lt $MAX_RETRIES ]; then
+              sleep $SLEEP_SECONDS
+            fi
           done
+
+          echo "❌ Timed out waiting for ${{ inputs.target_env }} app to reach RUNNING state."
+          exit 1
+
