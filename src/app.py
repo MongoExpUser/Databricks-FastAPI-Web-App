@@ -43,7 +43,10 @@ async def root():
 @app.get("/api/health", response_class=JSONResponse)
 def health_check():
     """Get App health status and return as JSON."""
-    return { "status": "healthy" }
+    try:
+        return { "status": "healthy" }
+    except(DatabricksError) as error:
+        raise HTTPException(status_code=500, detail=str(error))
 
 
 @app.get("/api/warehouses/details", response_class=JSONResponse)
