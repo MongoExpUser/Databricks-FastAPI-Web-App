@@ -66,7 +66,7 @@ jobs:
           SLEEP_SECONDS=10
 
           for i in $(seq 1 $MAX_RETRIES); do
-            APP_JSON=$(databricks apps get fastapi-web-app-${{ inputs.target_env }} -o json 2>/dev/null || echo "{}")
+            APP_JSON=$(databricks apps get fastapi-web-app-${{ inputs.target_env }} -t ${{ inputs.target_env }} -o json 2>/dev/null || echo "{}")
             COMPUTE_STATE=$(echo "$APP_JSON" | jq -r '.compute_status.state // "UNKNOWN"')
             APP_STATE=$(echo "$APP_JSON" | jq -r '.app_status.state // "UNKNOWN"')
 
@@ -77,7 +77,8 @@ jobs:
               exit 0
             fi
 
-            if [ "$COMPUTE_STATE" == "ERROR" ] || [ "$APP_STATE" == "CRASHED" ] || [ "$APP_STATE" == "FAILED" ]; then
+
+            if [ "$APP_STATE" == "ERROR" ] || [ "$APP_STATE" == "CRASHED" ] || [ "$APP_STATE" == "FAILED" ] || [ "$COMPUTE_STATE" == "ERROR" ]; then
               echo "❌ App deployment entered a failed state. Exiting early."
               echo "$APP_JSON" | jq -r '.app_status.message // .compute_status.message // "No error message provided."'
               exit 1
